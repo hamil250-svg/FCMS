@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1a5276">
+<title>FCMS Parent Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1a5276;
+    --blue-mid: #2471a3;
+    --blue-light: #3498db;
+    --green: #27ae60;
+    --green-dark: #1e8449;
+    --gold: #d4ac0d;
+    --cream: #f9f7f4;
+    --white: #ffffff;
+    --text-dark: #1a1a2e;
+    --text-mid: #4a4a6a;
+    --text-light: #8888aa;
+    --card-bg: rgba(255,255,255,0.97);
+    --shadow: 0 3px 18px rgba(26,82,118,0.11);
+    --radius: 18px;
+    --radius-sm: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    min-height: 100vh;
+    max-width: 430px;
+    margin: 0 auto;
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    height: 275px;
+    overflow: hidden;
+    background: var(--blue);
+  }
+  .hero-collage {
+    position: absolute; inset: 0;
+    display: grid;
+    grid-template-columns: 45% 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 3px;
+  }
+  .photo {
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.72) saturate(0.85);
+  }
+  .photo:nth-child(1) {
+    grid-column:1; grid-row:1/3;
+    background-image: url('https://lirp.cdn-website.com/d1513975/dms3rep/multi/opt/Math-in-Montessori-8c18f11a-1920w.png');
+  }
+  .photo:nth-child(2) {
+    background-image: url('https://lirp.cdn-website.com/d1513975/dms3rep/multi/opt/South+Perpective+View+2-1920w.png');
+  }
+  .photo:nth-child(3) {
+    background-image: url('https://lirp.cdn-website.com/d1513975/dms3rep/multi/opt/pexels-photo-1925536-1920w.jpeg');
+  }
+  .photo:nth-child(4) {
+    background-image: url('https://lirp.cdn-website.com/d1513975/dms3rep/multi/opt/South+Perpective+View+2-1920w.png');
+    background-position: 60% bottom;
+    filter: brightness(0.60) saturate(0.75);
+  }
+  .photo:nth-child(5) {
+    background-image: url('https://lirp.cdn-website.com/d1513975/dms3rep/multi/opt/Math-in-Montessori-8c18f11a-1920w.png');
+    background-position: right center;
+    filter: brightness(0.62) saturate(0.75);
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(26,82,118,0.38) 0%,
+      rgba(26,82,118,0.18) 30%,
+      rgba(26,82,118,0.55) 62%,
+      rgba(26,82,118,0.93) 100%
+    );
+  }
+  .hero-content {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 0 20px 20px;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .hero-logo {
+    width: 230px; height: auto;
+    filter: brightness(0) invert(1) drop-shadow(0 2px 10px rgba(0,0,0,0.45));
+    margin-bottom: 9px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(39,174,96,0.88);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.28);
+    color: white;
+    font-family: 'Nunito', sans-serif;
+    font-size: 11px; font-weight: 800;
+    letter-spacing: 1.8px; text-transform: uppercase;
+    padding: 5px 14px 5px 10px;
+    border-radius: 20px;
+  }
+
+  /* ── WAVE ── */
+  .wave { background:var(--blue); line-height:0; }
+  .wave svg { display:block; width:100%; height:26px; }
+
+  /* ── CONTENT ── */
+  .content { padding: 14px 15px 100px; }
+
+  .section-label {
+    font-family: 'Nunito', sans-serif;
+    font-size: 10px; font-weight: 800;
+    letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--blue-mid);
+    margin-bottom: 10px; margin-top: 20px;
+    padding-left: 2px;
+  }
+
+  /* ── INFO BAR ── */
+  .info-bar {
+    background: var(--blue); border-radius: var(--radius);
+    padding: 13px 16px;
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 2px;
+  }
+  .info-item {
+    display: flex; flex-direction: column; align-items: center; gap: 2px; flex: 1;
+  }
+  .info-item + .info-item { border-left: 1px solid rgba(255,255,255,0.14); }
+  .info-val { font-family:'Nunito',sans-serif; font-size:12.5px; font-weight:800; color:#fff; }
+  .info-lbl { font-size:9.5px; color:rgba(255,255,255,0.55); }
+
+  /* ── PORTAL GRID ── */
+  .portal-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+
+  .portal-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 17px 14px 15px;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+    text-decoration: none; color: var(--text-dark);
+    box-shadow: var(--shadow);
+    border: 1.5px solid rgba(255,255,255,0.9);
+    cursor: pointer;
+    transition: transform 0.17s ease, box-shadow 0.17s ease;
+    position: relative; overflow: hidden;
+  }
+  .portal-card::after {
+    content: '';
+    position: absolute; bottom:0; left:0; right:0; height:3px;
+    background: var(--bar, var(--blue));
+    border-radius: 0 0 var(--radius) var(--radius);
+    transform: scaleX(0); transition: transform 0.2s;
+  }
+  .portal-card:active { transform:scale(0.965); }
+  .portal-card:active::after { transform:scaleX(1); }
+
+  .card-icon {
+    width:41px; height:41px; border-radius:11px;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .card-icon svg { width:20px; height:20px; }
+  .card-label { font-family:'Nunito',sans-serif; font-size:13px; font-weight:800; line-height:1.25; }
+  .card-sub { font-size:11px; color:var(--text-light); margin-top:-4px; line-height:1.3; }
+
+  .t-blue{--bar:#1a5276} .t-green{--bar:#27ae60} .t-teal{--bar:#0e8080}
+  .t-amber{--bar:#ca6f1e} .t-rose{--bar:#a93226} .t-purple{--bar:#7d3c98}
+
+  .i-blue{background:rgba(26,82,118,.10);color:#1a5276}
+  .i-green{background:rgba(39,174,96,.10);color:#27ae60}
+  .i-teal{background:rgba(14,128,128,.10);color:#0e8080}
+  .i-amber{background:rgba(202,111,30,.10);color:#ca6f1e}
+  .i-rose{background:rgba(169,50,38,.10);color:#a93226}
+  .i-purple{background:rgba(125,60,152,.10);color:#7d3c98}
+
+  .portal-card.wide {
+    grid-column:1/-1; flex-direction:row; align-items:center; gap:13px; padding:15px 17px;
+  }
+  .wide .card-text { flex:1; }
+
+  /* ── SOCIAL ── */
+  .social-row { display:flex; gap:9px; }
+  .social-btn {
+    flex:1; background:var(--card-bg); border-radius:var(--radius-sm);
+    padding:12px 8px; display:flex; flex-direction:column; align-items:center; gap:5px;
+    text-decoration:none; color:var(--text-dark);
+    box-shadow:var(--shadow); border:1.5px solid rgba(255,255,255,0.9);
+    cursor:pointer; transition:transform 0.16s ease;
+  }
+  .social-btn:active { transform:scale(0.93); }
+  .social-icon { width:33px; height:33px; border-radius:9px; display:flex; align-items:center; justify-content:center; }
+  .social-icon svg { width:16px; height:16px; }
+  .social-name { font-family:'Nunito',sans-serif; font-size:10px; font-weight:700; color:var(--text-mid); }
+
+  /* ── NEWSLETTER ── */
+  .newsletter-list { display:flex; flex-direction:column; gap:8px; }
+  .newsletter-item {
+    background:var(--card-bg); border-radius:var(--radius-sm);
+    padding:14px 15px; display:flex; align-items:center; gap:12px;
+    box-shadow:var(--shadow); border:1.5px solid rgba(255,255,255,0.9);
+    cursor:pointer; text-decoration:none; color:var(--text-dark);
+    transition:transform 0.16s ease;
+  }
+  .newsletter-item:active { transform:scale(0.98); }
+  .nl-dot { width:9px; height:9px; border-radius:50%; background:var(--green); flex-shrink:0; }
+  .nl-dot.read { background:#ddd; }
+  .nl-text { flex:1; }
+  .nl-title { font-family:'Nunito',sans-serif; font-size:12.5px; font-weight:700; line-height:1.3; }
+  .nl-date { font-size:11px; color:var(--text-light); margin-top:2px; }
+  .nl-arrow { color:var(--text-light); flex-shrink:0; }
+
+  /* ── TAG ── */
+  .tag { display:inline-block; background:rgba(39,174,96,.14); color:var(--green-dark); font-family:'Nunito',sans-serif; font-size:9px; font-weight:800; padding:2px 6px; border-radius:7px; letter-spacing:0.3px; margin-left:4px; vertical-align:middle; }
+
+  /* ── ADDRESS BAR ── */
+  .address-bar {
+    background:var(--blue); margin:22px -15px 0; padding:14px 18px;
+    display:flex; align-items:flex-start; gap:10px;
+  }
+  .address-bar svg { color:rgba(255,255,255,0.55); flex-shrink:0; margin-top:2px; }
+  .address-bar p { color:rgba(255,255,255,0.82); font-size:12px; line-height:1.6; }
+  .address-bar a { color:rgba(255,255,255,0.95); font-weight:700; text-decoration:none; }
+
+  /* ── BOTTOM NAV ── */
+  .bottom-nav {
+    position:fixed; bottom:0; left:50%; transform:translateX(-50%);
+    width:100%; max-width:430px;
+    background:rgba(255,255,255,0.97); backdrop-filter:blur(20px);
+    border-top:1px solid rgba(26,82,118,0.08);
+    display:flex; padding:8px 0 20px;
+    box-shadow:0 -4px 20px rgba(26,82,118,0.08); z-index:100;
+  }
+  .nav-btn {
+    flex:1; display:flex; flex-direction:column; align-items:center; gap:3px;
+    background:none; border:none; cursor:pointer; padding:4px 0;
+    color:var(--text-light); transition:color 0.15s; font-family:'Lato',sans-serif;
+  }
+  .nav-btn.active { color:var(--blue); }
+  .nav-btn svg { width:20px; height:20px; }
+  .nav-label { font-size:9.5px; font-weight:700; letter-spacing:0.3px; }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display:none; position:fixed; inset:0;
+    background:rgba(12,24,48,0.58); backdrop-filter:blur(4px);
+    z-index:200; align-items:flex-end; justify-content:center;
+  }
+  .modal-overlay.open { display:flex; }
+  .modal-sheet {
+    background:var(--white); border-radius:24px 24px 0 0;
+    width:100%; max-width:430px;
+    padding:20px 20px 48px; max-height:86vh; overflow-y:auto;
+    animation:slideUp 0.27s cubic-bezier(.25,.8,.25,1);
+  }
+  @keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+  .modal-handle { width:36px; height:4px; background:#e0e0e0; border-radius:2px; margin:0 auto 16px; }
+  .modal-title { font-family:'Nunito',sans-serif; font-size:20px; font-weight:800; color:var(--blue); margin-bottom:13px; line-height:1.25; }
+  .modal-close { float:right; background:rgba(26,82,118,.08); border:none; width:30px; height:30px; border-radius:50%; font-size:16px; cursor:pointer; color:var(--text-mid); display:inline-flex; align-items:center; justify-content:center; margin-top:-3px; }
+
+  .staff-list { display:flex; flex-direction:column; gap:9px; }
+  .staff-item { display:flex; align-items:center; gap:12px; padding:11px 14px; background:var(--cream); border-radius:var(--radius-sm); }
+  .staff-avatar { width:41px; height:41px; border-radius:50%; background:linear-gradient(135deg,var(--blue),var(--blue-light)); display:flex; align-items:center; justify-content:center; color:white; font-family:'Nunito',sans-serif; font-weight:800; font-size:13px; flex-shrink:0; }
+  .staff-name { font-family:'Nunito',sans-serif; font-size:13px; font-weight:700; }
+  .staff-role { font-size:11.5px; color:var(--text-light); margin-top:1px; }
+
+  .form-group { margin-bottom:13px; }
+  .form-label { font-family:'Nunito',sans-serif; font-size:11px; font-weight:800; color:var(--text-mid); margin-bottom:5px; display:block; letter-spacing:1px; text-transform:uppercase; }
+  .form-input { width:100%; padding:11px 13px; border:1.5px solid rgba(26,82,118,.13); border-radius:var(--radius-sm); font-family:'Lato',sans-serif; font-size:14px; background:var(--cream); color:var(--text-dark); outline:none; transition:border-color .15s; }
+  .form-input:focus { border-color:var(--blue); }
+  .form-submit { width:100%; padding:13px; background:var(--blue); color:white; font-family:'Nunito',sans-serif; font-size:15px; font-weight:800; border:none; border-radius:var(--radius-sm); cursor:pointer; margin-top:7px; }
+  .form-submit:active { background:var(--text-dark); }
+  .cal-link { display:block; text-align:center; margin-top:12px; color:var(--blue); font-family:'Nunito',sans-serif; font-size:13px; font-weight:700; text-decoration:none; }
+  .cal-frame { width:100%; border:none; border-radius:var(--radius-sm); height:370px; }
+
+  .toast { position:fixed; bottom:86px; left:50%; transform:translateX(-50%) translateY(14px); background:var(--blue); color:white; padding:10px 22px; border-radius:24px; font-family:'Nunito',sans-serif; font-size:13px; font-weight:700; opacity:0; transition:all .27s ease; z-index:300; pointer-events:none; white-space:nowrap; box-shadow:0 4px 16px rgba(26,82,118,.3); }
+  .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ── HERO HEADER ── -->
+<div class="hero">
+  <div class="hero-collage">
+    <div class="photo"></div>
+    <div class="photo"></div>
+    <div class="photo"></div>
+    <div class="photo"></div>
+    <div class="photo"></div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <img class="hero-logo"
+      src="https://lirp.cdn-website.com/d1513975/dms3rep/multi/opt/fcms+horizontal+logo+white-1920w.png"
+      alt="Fort Collins Montessori School"
+      onerror="this.style.display='none';document.getElementById('ft').style.display='block'">
+    <div id="ft" style="display:none;font-family:'Nunito',sans-serif;font-size:19px;font-weight:800;color:white;text-align:center;line-height:1.2;margin-bottom:9px;">Fort Collins<br>Montessori School</div>
+    <div class="hero-badge">👋 &nbsp;Parent Portal</div>
+  </div>
+</div>
+
+<div class="wave">
+  <svg viewBox="0 0 430 26" preserveAspectRatio="none"><path d="M0 0 Q107 22 215 13 Q322 4 430 19 L430 0 Z" fill="#f9f7f4"/></svg>
+</div>
+
+<div class="content">
+
+  <!-- Info bar -->
+  <div class="info-bar">
+    <div class="info-item">
+      <a href="tel:9706318612" style="text-decoration:none">
+        <div class="info-val">📞 Office</div>
+        <div style="color:rgba(255,255,255,0.88);font-size:11.5px;font-weight:700;text-align:center">970-631-8612</div>
+      </a>
+    </div>
+    <div class="info-item">
+      <a href="tel:9709995271" style="text-decoration:none">
+        <div class="info-val">📋 Attendance</div>
+        <div style="color:rgba(255,255,255,0.88);font-size:11.5px;font-weight:700;text-align:center">970-999-5271</div>
+      </a>
+    </div>
+    <div class="info-item">
+      <div class="info-val">📍 Address</div>
+      <div style="color:rgba(255,255,255,0.7);font-size:10.5px;text-align:center">1109 W Harmony Rd</div>
+    </div>
+  </div>
+
+  <div class="section-label" style="margin-top:18px;">Quick Access</div>
+  <div class="portal-grid">
+
+    <a class="portal-card t-blue" href="#" onclick="openModal('calModal');return false;">
+      <div class="card-icon i-blue">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </div>
+      <div class="card-label">School Calendar</div>
+      <div class="card-sub">Events &amp; schedules</div>
+    </a>
+
+    <a class="portal-card t-amber" href="#" onclick="openModal('absenceModal');return false;">
+      <div class="card-icon i-amber">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+      </div>
+      <div class="card-label">Absence Form</div>
+      <div class="card-sub">Report an absence</div>
+    </a>
+
+    <a class="portal-card t-teal" href="https://pvue.psdschools.org/PXP2_Login_Parent.aspx" target="_blank">
+      <div class="card-icon i-teal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+      </div>
+      <div class="card-label">ParentVue</div>
+      <div class="card-sub">Grades &amp; records</div>
+    </a>
+
+    <a class="portal-card t-green" href="#" onclick="openModal('staffModal');return false;">
+      <div class="card-icon i-green">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      </div>
+      <div class="card-label">Staff Directory</div>
+      <div class="card-sub">Contacts &amp; roles</div>
+    </a>
+
+    <a class="portal-card wide t-rose" href="#" onclick="openModal('nlModal');return false;">
+      <div class="card-icon i-rose">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </div>
+      <div class="card-text">
+        <div class="card-label">Head of School Newsletters <span class="tag">3 New</span></div>
+        <div class="card-sub">Latest updates &amp; announcements</div>
+      </div>
+      <svg style="color:#a93226;opacity:0.3;flex-shrink:0" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+    </a>
+
+    <a class="portal-card wide t-purple" href="https://www.focomontessori.org" target="_blank">
+      <div class="card-icon i-purple">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+      </div>
+      <div class="card-text">
+        <div class="card-label">School Website</div>
+        <div class="card-sub">focomontessori.org</div>
+      </div>
+      <svg style="color:#7d3c98;opacity:0.3;flex-shrink:0" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+    </a>
+
+    <a class="portal-card wide t-blue" href="https://schools.procareconnect.com/login" target="_blank">
+      <div class="card-icon i-blue">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <div class="card-text">
+        <div class="card-label">Procare Connect</div>
+        <div class="card-sub">Before &amp; After Care check-in</div>
+      </div>
+      <svg style="color:#1a5276;opacity:0.3;flex-shrink:0" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+    </a>
+
+  </div>
+
+  <!-- Social -->
+  <div class="section-label" style="margin-top:24px;">Follow FCMS</div>
+  <div class="social-row">
+    <a class="social-btn" href="https://www.facebook.com/FortCollinsMontessori" target="_blank">
+      <div class="social-icon" style="background:#1877F214;color:#1877F2">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.95.93-1.95 1.88v2.27h3.32l-.53 3.5h-2.79V24C19.62 23.1 24 18.1 24 12.07z"/></svg>
+      </div>
+      <span class="social-name">Facebook</span>
+    </a>
+    <a class="social-btn" href="https://www.instagram.com/fortcollinsmontessori" target="_blank">
+      <div class="social-icon" style="background:#E1306C14;color:#E1306C">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+      </div>
+      <span class="social-name">Instagram</span>
+    </a>
+    <a class="social-btn" href="https://twitter.com/FCMontessori" target="_blank">
+      <div class="social-icon" style="background:#00000010;color:#111">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </div>
+      <span class="social-name">X / Twitter</span>
+    </a>
+    <a class="social-btn" href="mailto:fcms@psdschools.org">
+      <div class="social-icon" style="background:rgba(26,82,118,.10);color:var(--blue)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </div>
+      <span class="social-name">Email</span>
+    </a>
+  </div>
+
+  <!-- Address -->
+  <div class="address-bar">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    <p>1109 W Harmony Road, Fort Collins, CO 80526<br>
+      Office: <a href="tel:9706318612">970-631-8612</a> &nbsp;·&nbsp; Attendance: <a href="tel:9709995271">970-999-5271</a>
+    </p>
+  </div>
+
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" onclick="scrollTop()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <span class="nav-label">Home</span>
+  </button>
+  <button class="nav-btn" onclick="openModal('calModal')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    <span class="nav-label">Calendar</span>
+  </button>
+  <button class="nav-btn" onclick="openModal('absenceModal')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+    <span class="nav-label">Absence</span>
+  </button>
+  <button class="nav-btn" onclick="openModal('staffModal')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+    <span class="nav-label">Staff</span>
+  </button>
+  <button class="nav-btn" onclick="openModal('nlModal')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+    <span class="nav-label">News</span>
+  </button>
+</nav>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="calModal" onclick="closeOnBg(event,'calModal')">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="closeModal('calModal')">✕</button>
+    <div class="modal-title">📅 School Calendar</div>
+    <p style="font-size:13px;color:var(--text-light);margin-bottom:14px;">View upcoming events, breaks, and school days.</p>
+    <iframe class="cal-frame"
+      src="https://calendar.google.com/calendar/embed?ctz=America%2FDenver&showTitle=0&showNav=1&showDate=1&showPrint=0&showTabs=0&showCalendars=0&mode=MONTH"
+      title="FCMS Calendar"></iframe>
+    <a class="cal-link" href="https://www.focomontessori.org/school-calendar" target="_blank">Open Full Calendar on Website ↗</a>
+  </div>
+</div>
+
+<div class="modal-overlay" id="absenceModal" onclick="closeOnBg(event,'absenceModal')">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="closeModal('absenceModal')">✕</button>
+    <div class="modal-title">📋 Report an Absence</div>
+    <div class="form-group">
+      <label class="form-label">Student Name</label>
+      <input type="text" class="form-input" placeholder="First and last name" id="studentName">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Date of Absence</label>
+      <input type="date" class="form-input" id="absenceDate">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Reason</label>
+      <select class="form-input">
+        <option value="">Select a reason…</option>
+        <option>Illness</option>
+        <option>Medical appointment</option>
+        <option>Family emergency</option>
+        <option>Pre-approved vacation</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Additional Notes (optional)</label>
+      <textarea class="form-input" rows="3" placeholder="Any details for the teacher…" style="resize:none"></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Your Email</label>
+      <input type="email" class="form-input" placeholder="parent@email.com">
+    </div>
+    <button class="form-submit" onclick="submitAbsence()">Submit Absence Report</button>
+    <p style="font-size:11.5px;color:var(--text-light);text-align:center;margin-top:10px;">
+      Or call the Attendance Line: <strong><a href="tel:9709995271" style="color:var(--blue)">970-999-5271</a></strong>
+    </p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="staffModal" onclick="closeOnBg(event,'staffModal')">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="closeModal('staffModal')">✕</button>
+    <div class="modal-title">👤 Staff Directory</div>
+    <div class="staff-list">
+      <div class="staff-item">
+        <div class="staff-avatar">HOS</div>
+        <div>
+          <div class="staff-name">Sara Suskind — Head of School</div>
+          <div class="staff-role">Administration · <a href="mailto:fcms@psdschools.org" style="color:var(--blue)">fcms@psdschools.org</a></div>
+        </div>
+      </div>
+      <div class="staff-item">
+        <div class="staff-avatar" style="background:linear-gradient(135deg,#0e8080,#27ae60)">OFC</div>
+        <div>
+          <div class="staff-name">Office Staff</div>
+          <div class="staff-role">Main Office · <a href="tel:9706318612" style="color:var(--blue)">970-631-8612</a></div>
+        </div>
+      </div>
+      <div class="staff-item">
+        <div class="staff-avatar" style="background:linear-gradient(135deg,#ca6f1e,#d4ac0d)">PRI</div>
+        <div>
+          <div class="staff-name">Primary Lead Teachers</div>
+          <div class="staff-role">Ages 3–6 · Primary Classrooms</div>
+        </div>
+      </div>
+      <div class="staff-item">
+        <div class="staff-avatar" style="background:linear-gradient(135deg,#a93226,#7d3c98)">L-EL</div>
+        <div>
+          <div class="staff-name">Lower Elementary</div>
+          <div class="staff-role">Grades 1–3</div>
+        </div>
+      </div>
+      <div class="staff-item">
+        <div class="staff-avatar" style="background:linear-gradient(135deg,#7d3c98,#1a5276)">U-EL</div>
+        <div>
+          <div class="staff-name">Upper Elementary</div>
+          <div class="staff-role">Grades 4–6</div>
+        </div>
+      </div>
+      <div class="staff-item">
+        <div class="staff-avatar" style="background:linear-gradient(135deg,#27ae60,#1a5276)">SPEC</div>
+        <div>
+          <div class="staff-name">Specialists</div>
+          <div class="staff-role">Art · Music · P.E. · Library</div>
+        </div>
+      </div>
+    </div>
+    <a class="cal-link" href="https://www.focomontessori.org/staff" target="_blank" style="display:block;margin-top:16px">View Full Staff Directory ↗</a>
+  </div>
+</div>
+
+<div class="modal-overlay" id="nlModal" onclick="closeOnBg(event,'nlModal')">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="closeModal('nlModal')">✕</button>
+    <div class="modal-title">📬 Head of School<br>Newsletters</div>
+    <div class="newsletter-list">
+      <a class="newsletter-item" href="https://www.focomontessori.org/blog" target="_blank">
+        <div class="nl-dot"></div>
+        <div class="nl-text">
+          <div class="nl-title">Spring Update: Enrollment &amp; Events <span class="tag">New</span></div>
+          <div class="nl-date">March 1, 2026 · Sara Suskind</div>
+        </div>
+        <svg class="nl-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+      <a class="newsletter-item" href="https://www.focomontessori.org/open-enrollment-lottery-february-20th" target="_blank">
+        <div class="nl-dot"></div>
+        <div class="nl-text">
+          <div class="nl-title">Open Enrollment Lottery: February 20th <span class="tag">New</span></div>
+          <div class="nl-date">January 20, 2026 · Sara Suskind</div>
+        </div>
+        <svg class="nl-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+      <a class="newsletter-item" href="https://www.focomontessori.org/impact-of-public-montessori-preschool-at-the-end-of-kindergarten" target="_blank">
+        <div class="nl-dot"></div>
+        <div class="nl-text">
+          <div class="nl-title">Impact of Public Montessori Preschool Study <span class="tag">New</span></div>
+          <div class="nl-date">November 4, 2025 · Sara Suskind</div>
+        </div>
+        <svg class="nl-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+      <a class="newsletter-item" href="https://www.focomontessori.org/fcms-board-august-agenda" target="_blank">
+        <div class="nl-dot read"></div>
+        <div class="nl-text">
+          <div class="nl-title">FCMS Board February Agenda</div>
+          <div class="nl-date">February 24, 2026 · Paul Vincent</div>
+        </div>
+        <svg class="nl-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+      <a class="newsletter-item" href="https://www.focomontessori.org/blog" target="_blank">
+        <div class="nl-dot read"></div>
+        <div class="nl-text">
+          <div class="nl-title">Fall Welcome &amp; School Year Kickoff 2025–26</div>
+          <div class="nl-date">August 2025</div>
+        </div>
+        <svg class="nl-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+    </div>
+    <a class="cal-link" href="https://www.focomontessori.org/blog" target="_blank" style="display:block;margin-top:14px">View All Posts ↗</a>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  function openModal(id){document.getElementById(id).classList.add('open')}
+  function closeModal(id){document.getElementById(id).classList.remove('open')}
+  function closeOnBg(e,id){if(e.target===document.getElementById(id))closeModal(id)}
+  function scrollTop(){window.scrollTo({top:0,behavior:'smooth'})}
+  function submitAbsence(){
+    const n=document.getElementById('studentName').value.trim();
+    if(!n){showToast('Please enter student name');return;}
+    closeModal('absenceModal');showToast('✓ Absence reported successfully');
+  }
+  function showToast(msg){
+    const t=document.getElementById('toast');t.textContent=msg;
+    t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800);
+  }
+  const d=document.querySelector('input[type="date"]');
+  if(d)d.value=new Date().toISOString().split('T')[0];
+</script>
+</body>
+</html>
